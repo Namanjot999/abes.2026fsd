@@ -1,3 +1,4 @@
+
 const mypromise = new Promise((resolve, reject)=>{
 let age = 25;
 if(age > 18){
@@ -7,13 +8,25 @@ if(age > 18){
 }
 });
 
-mypromise.then((message)=>{             
+// mypromise.then((message)=>{             
+//     console.log(message);
+// })
+// .catch((message)=>{
+//     console.log(message);
+// })
+
+const f1 = async ()=>{
+    const message = await mypromise;
     console.log(message);
-})
-.catch((message)=>{
-    console.log(message);
-})
-const f1= ()=>{
-   const message= await mypromise;
-   console.log(message);}
-f1(;)
+}
+f1();
+
+const getData = async()=>{
+    const response = await fetch('https://fakestoreapi.com/products');
+    const data = await response.json();  
+    return data;
+
+}
+getData().then((data)=>{
+    console.log(data);
+});
